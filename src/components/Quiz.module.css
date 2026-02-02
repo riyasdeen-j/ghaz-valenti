@@ -1,0 +1,304 @@
+.quiz {
+  min-height: 100vh;
+  padding: 5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: radial-gradient(ellipse at center, rgba(183, 110, 121, 0.05) 0%, transparent 70%);
+}
+
+.container {
+  max-width: 700px;
+  width: 100%;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.sectionTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 5vw, 3rem);
+  background: linear-gradient(135deg, var(--color-rose-gold) 0%, var(--color-champagne) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+}
+
+.sectionSubtitle {
+  font-family: var(--font-script);
+  font-size: 1.2rem;
+  color: var(--color-champagne);
+  opacity: 0.7;
+}
+
+.quizContainer {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(183, 110, 121, 0.2);
+  border-radius: 24px;
+  padding: 2rem;
+  position: relative;
+}
+
+.progressBar {
+  height: 4px;
+  background: rgba(183, 110, 121, 0.2);
+  border-radius: 2px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-rose-gold), var(--color-champagne));
+  border-radius: 2px;
+}
+
+.questionCounter {
+  text-align: center;
+  font-size: 0.9rem;
+  color: rgba(250, 250, 250, 0.5);
+  margin-bottom: 1.5rem;
+}
+
+.questionCard {
+  text-align: center;
+}
+
+.questionEmoji {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.question {
+  font-family: var(--font-heading);
+  font-size: clamp(1.3rem, 3vw, 1.6rem);
+  color: var(--color-soft-white);
+  margin-bottom: 2rem;
+  line-height: 1.4;
+}
+
+.optionsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.carGrid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.optionButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.25rem 1rem;
+  background: rgba(183, 110, 121, 0.08);
+  border: 2px solid rgba(183, 110, 121, 0.2);
+  border-radius: 16px;
+  color: var(--color-soft-white);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-height: 80px;
+}
+
+.optionButton:hover {
+  background: rgba(183, 110, 121, 0.15);
+  border-color: var(--color-rose-gold);
+  transform: translateY(-2px);
+}
+
+.optionButton.selected {
+  background: rgba(183, 110, 121, 0.25);
+  border-color: var(--color-rose-gold);
+  box-shadow: 0 0 20px rgba(183, 110, 121, 0.3);
+}
+
+.optionEmoji {
+  font-size: 1.8rem;
+}
+
+.optionText {
+  font-weight: 500;
+}
+
+.submitButton {
+  margin-top: 1.5rem;
+  padding: 1rem 2.5rem;
+  background: linear-gradient(135deg, var(--color-rose-gold) 0%, var(--color-rose-gold-dark) 100%);
+  border: none;
+  border-radius: 50px;
+  color: var(--color-soft-white);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.submitButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.submitButton:not(:disabled):hover {
+  box-shadow: 0 0 30px rgba(183, 110, 121, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Result Card */
+.resultCard {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(183, 110, 121, 0.3);
+  border-radius: 24px;
+  padding: 3rem 2rem;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(183, 110, 121, 0.15);
+}
+
+.resultEmoji {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.15);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.15);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+
+.resultTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  background: linear-gradient(135deg, var(--color-rose-gold) 0%, var(--color-champagne) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1rem;
+}
+
+.resultMessage {
+  font-size: 1.1rem;
+  color: var(--color-champagne);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.continueButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2.5rem;
+  background: linear-gradient(135deg, var(--color-rose-gold) 0%, var(--color-rose-gold-dark) 100%);
+  border: none;
+  border-radius: 50px;
+  color: var(--color-soft-white);
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.continueButton:hover {
+  box-shadow: 0 0 40px rgba(183, 110, 121, 0.6);
+  transform: translateY(-3px);
+}
+
+.buttonArrow {
+  font-size: 1.3rem;
+  transition: transform 0.3s ease;
+}
+
+.continueButton:hover .buttonArrow {
+  transform: translateX(5px);
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .quiz {
+    padding: 3rem 1rem;
+  }
+
+  .quizContainer {
+    padding: 1.5rem;
+  }
+
+  .questionEmoji {
+    font-size: 2.5rem;
+  }
+
+  .optionsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .carGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .optionButton {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 1rem;
+    min-height: auto;
+  }
+
+  .resultCard {
+    padding: 2rem 1.5rem;
+  }
+
+  .resultEmoji {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    margin-bottom: 2rem;
+  }
+
+  .quizContainer {
+    padding: 1.25rem;
+    border-radius: 20px;
+  }
+
+  .question {
+    font-size: 1.1rem;
+  }
+
+  .continueButton {
+    width: 100%;
+    justify-content: center;
+  }
+}
